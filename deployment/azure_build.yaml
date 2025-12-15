@@ -1,0 +1,123 @@
+name: $(Build.SourceBranchName).$(date:yyyyMMdd)$(rev:.r)
+
+variables:
+  componentName: 'ms_transar_sen'
+  projectPath: 'ms_transar_sen'
+  artifactory.RepositoryPath: 'build-$(Build.Repository.Name)'
+  artifactory.fullNameComponent: '$(Build.Repository.Name)_$(componentName)'
+  projectName: 'ms_transar_sen'
+  Artifact.Name: 'SenTransar'
+
+resources:
+  - repo: self
+    clean: true
+
+trigger:
+  branches:
+    include:
+      - master
+      - trunk
+      - main
+      - feature/*
+  paths:
+    include:
+      - 'ms_transar_sen/*'
+
+stages:
+  - stage: CI
+    jobs:
+      - job: build
+        displayName: 'Build'
+        pool:
+          name: Build
+          demands:
+            - java
+            - JAVA_HOME_21_X64
+        steps:
+
+          - task: SonarQubePrepare@5
+            displayName: 'Prepare analysis on SonarQube'
+            inputs:
+              SonarQube: SonarQube
+              scannerMode: Other
+              extraProperties: |
+                sonar.projectKey=$(Build.Repository.Name)_$(componentName)
+                sonar.projectName=$(Build.Repository.Name)_$(componentName)
+                sonar.project.version=$(Build.BuildNumber)
+
+          - task: Gradle@4
+            displayName: 'Build and Test'
+            condition: succeeded()
+            inputs:
+              workingDirectory: $(System.DefaultWorkingDirectory)/$(projectName)
+              gradleWrapperFile: $(System.DefaultWorkingDirectory)/$(projectName)/gradlew
+              tasks: 'clean build jacocoMergedReport'
+              publishJUnitResults: true
+              testResultsFiles: '**/TEST-*.xml'
+              sonarQubeRunAnalysis: true
+              sqGradlePluginVersionChoice: 'build'
+              javaHomeOption: 'JDKVersion'
+              jdkVersionOption: '1.21'
+              jdkArchitectureOption: 'x64'
+
+
+          - task: PublishCodeCoverageResults@2
+            displayName: 'Publish code coverage'
+            inputs:
+              summaryFileLocation: '$(System.DefaultWorkingDirectory)/$(projectName)/build/reports/jacocoMergedReport/jacocoMergedReport.xml'
+              reportDirectory: '$(System.DefaultWorkingDirectory)/$(projectName)/build/reports/jacocoMergedReport/html'
+
+          - task: publish-report-html@0
+            displayName: 'Publish Mutation Report'
+            inputs:
+              reportName: 'Mutation Report'
+              htmlPath: '$(System.DefaultWorkingDirectory)/$(projectName)/build/reports/pitest/index.html'
+
+          - task: Sonar-buildbreaker@8
+            displayName: 'Quality Gate'
+            inputs:
+              SonarQube: SonarQube
+
+          - task: ArtifactoryGenericDownload@3
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/trunk'))
+            inputs:
+              connection: 'Artifactory'
+              specSource: 'taskConfiguration'
+              fileSpec: |
+                {
+                  "files": [
+                    {
+                      "pattern": "maven-bancolombia/io/opentelemetry/javaagent/opentelemetry-javaagent/1.26.0/opentelemetry-javaagent-1.26.0.jar",
+                      "target": "$(System.DefaultWorkingDirectory)/$(projectName)/applications/app-service/build/libs/"
+                    }
+                  ]
+                }
+              failNoOp: true
+
+          - task: CopyFiles@2
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/trunk'))
+            inputs:
+              SourceFolder: '$(System.DefaultWorkingDirectory)/$(projectName)/deployment'
+              Contents: 'Dockerfile'
+              TargetFolder: '$(System.DefaultWorkingDirectory)/$(projectName)/applications/app-service/build/libs/'
+
+
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish Artifact'
+            condition: in(variables['Build.SourceBranch'], 'refs/heads/main', 'refs/heads/trunk', 'refs/heads/master')
+            inputs:
+              PathtoPublish: '$(System.DefaultWorkingDirectory)/$(projectName)/applications/app-service/build/libs/'
+              ArtifactName: '$(Artifact.Name)'
+
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish Artifact'
+            condition: in(variables['Build.SourceBranch'], 'refs/heads/main', 'refs/heads/trunk', 'refs/heads/master')
+            inputs:
+              PathtoPublish: '$(System.DefaultWorkingDirectory)/$(projectName)/deployment/k8s'
+              ArtifactName: 'k8Manifest'
+
+
+
+
+
+

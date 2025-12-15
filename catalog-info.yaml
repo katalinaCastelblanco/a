@@ -1,0 +1,54 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: NU1077001_TES_SEN_MR_ms_transar_sen
+  title: NU1077001_TES_SEN_MR_ms_transar_sen
+  description: NU1077001_TES_SEN_MR_ms_transar_sen
+  namespace: default
+
+  annotations:
+    dev.azure.com/project-repo: b267af7c-3233-4ad1-97b3-91083943100d/NU1077001_TES_SEN_MR
+    sonarqube.org/project-key: NU1077001_TES_SEN_MR_ms_transar_sen
+    #  dev.bancolombia.com/st-scaffold: "java-clean-architecture" # Software Template / Scaffold usado para aprovisionar el componente de sw.
+    backstage.io/techdocs-ref: dir:.
+    #  backstage.io/source-template: 'template:default/java-clean-architecture # Software Template / Scaffold usado para aprovisionar el componente de sw.'
+
+    #############################################################################
+    # Annotations que son ingestados automaticamente por ingenieria de plataforma
+    #############################################################################
+
+    #  backstage.io/code-coverage: 'url:<link-to-coverage-report-sonarqube> # URL del reporte de cobertura de código'
+    #  backstage.io/kubernetes-label-selector: app.bancolombia.com.co/application-code=#{application-code}# Usado por el plugin de kubernetes y topology
+    #  dev.bancolombia.com/appcode: 'AW0955001 # Código de la aplicación. Usado por OpEx.'
+    #  dev.bancolombia.com/service-name: 'ms_device_control # Nombre del servicio o microservicio'
+    #  infra.bancolombia.com/eks-cluster-dev: 'eks-<account-name>-dev # Cluster de kubernetes donde esta desplegado el componente de sw en Dev'
+    #  infra.bancolombia.com/eks-cluster-qa: 'eks-<account-name>-qa # Cluster de kubernetes donde esta desplegado el componente de sw en QA'
+    #  infra.bancolombia.com/eks-cluster-pdn: 'eks-<account-name>-pdn # Cluster de kubernetes donde esta desplegado el componente de sw en PDN '
+    #  infra.bancolombia.com/eks-namespace: 'namespace-here # Namespace de kubernetes donde esta desplegado el componente de sw'
+    #  plexo.apps.bancolombia.com/awcode: '<applicationcode> # Solo si la app tiene infra desplegada por Plexo.'
+    #  dev.bancolombia.com/azure-release-status: '''sucess | failed'#  Estado del ultimo release en Azure DevOps
+    #  dev.bancolombia.com/azure-infra-status: '<success | failed> # URL del pipeline de despliegue de infraestructura en Azure DevOps'  
+  
+  labels:
+    dev.bancolombia.com/scaffold-type: java-clean-architecture
+    #dev.bancolombia.com/project-name: Vicepresidencia Servicios de Tecnología
+    #dev.bancolombia.com/service-type: {{service-type}}
+    #dev.bancolombia.com/soft-language: {{technology}}
+    #dev.bancolombia.com/soft-version: {{version}}
+    #dev.bancolombia.com/soft-framework: {{framework}}
+    #dev.bancolombia.com/soft-pattern: {{pattern}}
+    #dev.bancolombia.com/evc: {{repositoryDomain}}
+    #  dev.bancolombia.com/ldc: Nombre del LDC o linea de conocimiento
+    #dev.bancolombia.com/team: {{responsible}}
+    #dev.bancolombia.com/deployment-strategy: Estrategia de despliegue del componente de sw. blue-green, canary, rolling, etc.
+    #  dev.bancolombia.com/tier: Tier del componente de sw. backend, frontend, cache, middleware.  
+  
+  links:
+    - url: https://dev.azure.com/GrupoBancolombia
+      title: Azure
+      icon: github
+
+spec:
+  type: service
+  lifecycle: production
+  owner: bancolombia

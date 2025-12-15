@@ -1,0 +1,32 @@
+{
+  "channel": [
+    {
+      "connectionManagement": {
+        "sharingConversations": 1,
+        "clientWeight": 50,
+        "affinity": "none",
+        "defaultReconnect": "yes",
+        "disconnectInterval": 6000,
+        "heartbeatInterval": 5,
+        "keepAliveInterval": -1
+      },
+      "name": "DEV.APP.SVRCONN",
+      "general": {
+        "description": "DEV.APP.SVRCONN"
+      },
+      "clientConnection": {
+        "connection": [
+          {
+            "host": "cawsqmgrinv01.apps.ambientesbc.lab",
+            "port": 1420
+          }
+        ],
+        "queueManager": "CAWSQMGRINV01"
+      },
+      "transmissionSecurity": {
+        "cipherSpecification": "TLS_RSA_WITH_AES_128_CBC_SHA256"
+      },
+      "type": "clientConnection"
+    }
+  ]
+}

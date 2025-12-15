@@ -1,0 +1,7 @@
+﻿{
+  "password": "murexpwd",
+  "dbname": "XEPDB1",
+  "port": "1521",
+  "host": "localhost",
+  "username": "MUREX"
+}

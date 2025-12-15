@@ -1,0 +1,203 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: #{service}#-configmap
+  namespace: #{namespace}#
+  labels:
+    app.bancolombia.com.co/env: '#{env}#'
+    app.bancolombia.com.co/cost-center: '#{cost-center}#'
+    app.bancolombia.com.co/application-code: '#{application-code}#'
+    app.bancolombia.com.co/project: '#{project-name}#'
+    app.bancolombia.com.co/responsible: '#{responsible}#'
+data:
+  ACTIVE_PROFILE: "#{env}#"
+  AWS_REGION: "#{aws-region}#"
+  SECRETS_ENDPOINT: "#{secrets-endpoint}#"
+  SECRETS_MUREX_NAME: "#{secrets-murex-name}#"
+  SECRETS_CAL_NAME: "#{secrets-cal-name}#"
+  SECRETS_MQ: "#{secrets-mq-name}#"
+
+  FIX_SENDER_SUB_ID: "#{fix-sender-sub-id}#"
+
+  MQ_QM: "#{mq-queue-manager}#"
+  MQ_CHANNEL: "#{mq-channel}#"
+  MQ_USER: "#{mq-user}#"
+
+  FLAGDBCAL: "#{flag-db-cal}#"
+  FLAGDBPRINCIPAL: "#{flag-db-principal}#"
+  FLAGMQ: "#{flag-mq}#"
+  FLAGCACHECAL: "#{flag-cache-cal}#"
+  CCDT_URL: "#{ccdt-url}#"
+  JMS_OUTPUT_QUEUE: "#{jms-output-queue}#"
+
+  LOGGING_ADAPTER_APPLICATION: "#{logging-adapter-application}#"
+  LOGGING_ADAPTER_EXECUTIONENVIRONMENT: "#{logging-adapter-execution-environment}#"
+  LOGGING_ADAPTER_ENVIRONMENT: "#{logging-adapter-environment}#"
+  LOGGING_ADAPTER_INTEGRATIONPLATFORM: "#{logging-adapter-integration-platform}#"
+  LOGGING_ADAPTER_SERVICENAME: "#{logging-adapter-service-name}#"
+  LOGGING_ADAPTER_KAFKABROKER: "#{logging-adapter-kafka-broker}#"
+  LOGGING_ADAPTER_KAFKATOPIC: "#{logging-adapter-kafka-topic}#"
+  LOGGING_ADAPTER_KAFKAERRORTOPIC: "#{logging-adapter-kafka-error-topic}#"
+  LOGGING_ADAPTER_KAFKAVERSION: "#{logging-adapter-kafkaversion}#"
+  SECURITY_PROTOCOL: "#{security-protocol}#"
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: #{service}#-configmap-config
+  namespace: #{namespace}#
+  labels:
+    app.bancolombia.com.co/env: "#{env}#"
+    app.bancolombia.com.co/cost-center: "#{cost-center}#"
+    app.bancolombia.com.co/application-code: "#{application-code}#"
+    app.bancolombia.com.co/project: "#{project-name}#"
+    app.bancolombia.com.co/responsible: "#{responsible}#"
+data:
+  clientFile_0.cfg: |
+    [default]
+    ConnectionType=#{CONNECTION_TYPE}#
+    StartTime=#{START_TIME}#
+    EndTime=#{END_TIME}#
+    UseDataDictionary=#{USE_DATA_DICTIONARY}#
+    DataDictionary=#{DATA_DICTIONARY_PATH}#
+    PersistMessages=#{PERSIST_MESSAGES}#
+    FileStorePath=#{FILE_STORE_PATH}#
+    FileLogPath=#{FILE_LOG_PATH}#
+    HeartBtInt=#{HEARTBTINT}#
+    ReconnectInterval=#{RECONNECT_INTERVAL}#
+    CheckLatency=#{CHECK_LATENCY}#
+    MaxLatency=#{MAX_LATENCY}#
+    SocketTcpNoDelay=#{SOCKET_TCP_NO_DELAY}#
+    ResetOnLogon=#{RESET_ON_LOGON}#
+    ResetOnLogout=#{RESET_ON_LOGOUT}#
+    ResetOnDisconnect=#{RESET_ON_DISCONNECT}#
+    ResetOnError=#{RESET_ON_ERROR}#
+    MillisecondsInTimestamp=#{MILLISECONDS_IN_TIMESTAMP}#
+    ValidateUserDefinedFields=#{VALIDATE_USER_DEFINED_FIELDS}#
+    ValidateFieldsOutOfOrder=#{VALIDATE_FIELDS_OUT_OF_ORDER}#
+    ValidateFieldsHaveValues=#{VALIDATE_FIELDS_HAVE_VALUES}#
+    ScreenLogShowIncoming=#{SCREEN_LOG_SHOW_INCOMING}#
+    ScreenLogShowOutgoing=#{SCREEN_LOG_SHOW_OUTGOING}#
+    ScreenLogShowEvents=#{SCREEN_LOG_SHOW_EVENTS}#
+    ScreenLogShowHeartBeats=#{SCREEN_LOG_SHOW_HEARTBEATS}#
+    LogonTimeout=#{LOGON_TIMEOUT}#
+    LogoutTimeout=#{LOGOUT_TIMEOUT}#
+
+    [session]
+    BeginString=#{BEGIN_STRING}#
+    SenderCompID=#{SENDER_COMP_ID_0}#
+    TargetCompID=#{TARGET_COMP_ID}#
+    SessionQualifier=#{SESSION_QUALIFIER}#
+    SocketConnectHost=#{SOCKET_HOST}#
+    SocketConnectPort=#{SOCKET_PORT}#
+
+  clientFile_1.cfg: |
+    [default]
+    ConnectionType=#{CONNECTION_TYPE}#
+    StartTime=#{START_TIME}#
+    EndTime=#{END_TIME}#
+    UseDataDictionary=#{USE_DATA_DICTIONARY}#
+    DataDictionary=#{DATA_DICTIONARY_PATH}#
+    PersistMessages=#{PERSIST_MESSAGES}#
+    FileStorePath=#{FILE_STORE_PATH}#
+    FileLogPath=#{FILE_LOG_PATH}#
+    HeartBtInt=#{HEARTBTINT}#
+    ReconnectInterval=#{RECONNECT_INTERVAL}#
+    CheckLatency=#{CHECK_LATENCY}#
+    MaxLatency=#{MAX_LATENCY}#
+    SocketTcpNoDelay=#{SOCKET_TCP_NO_DELAY}#
+    ResetOnLogon=#{RESET_ON_LOGON}#
+    ResetOnLogout=#{RESET_ON_LOGOUT}#
+    ResetOnDisconnect=#{RESET_ON_DISCONNECT}#
+    ResetOnError=#{RESET_ON_ERROR}#
+    MillisecondsInTimestamp=#{MILLISECONDS_IN_TIMESTAMP}#
+    ValidateUserDefinedFields=#{VALIDATE_USER_DEFINED_FIELDS}#
+    ValidateFieldsOutOfOrder=#{VALIDATE_FIELDS_OUT_OF_ORDER}#
+    ValidateFieldsHaveValues=#{VALIDATE_FIELDS_HAVE_VALUES}#
+    ScreenLogShowIncoming=#{SCREEN_LOG_SHOW_INCOMING}#
+    ScreenLogShowOutgoing=#{SCREEN_LOG_SHOW_OUTGOING}#
+    ScreenLogShowEvents=#{SCREEN_LOG_SHOW_EVENTS}#
+    ScreenLogShowHeartBeats=#{SCREEN_LOG_SHOW_HEARTBEATS}#
+    LogonTimeout=#{LOGON_TIMEOUT}#
+    LogoutTimeout=#{LOGOUT_TIMEOUT}#
+
+    [session]
+    BeginString=#{BEGIN_STRING}#
+    SenderCompID=#{SENDER_COMP_ID_1}#
+    TargetCompID=#{TARGET_COMP_ID}#
+    SessionQualifier=#{SESSION_QUALIFIER}#
+    SocketConnectHost=#{SOCKET_HOST}#
+    SocketConnectPort=#{SOCKET_PORT}#
+
+  clientFile_2.cfg: |
+    [default]
+    ConnectionType=#{CONNECTION_TYPE}#
+    StartTime=#{START_TIME}#
+    EndTime=#{END_TIME}#
+    UseDataDictionary=#{USE_DATA_DICTIONARY}#
+    DataDictionary=#{DATA_DICTIONARY_PATH}#
+    PersistMessages=#{PERSIST_MESSAGES}#
+    FileStorePath=#{FILE_STORE_PATH}#
+    FileLogPath=#{FILE_LOG_PATH}#
+    HeartBtInt=#{HEARTBTINT}#
+    ReconnectInterval=#{RECONNECT_INTERVAL}#
+    CheckLatency=#{CHECK_LATENCY}#
+    MaxLatency=#{MAX_LATENCY}#
+    SocketTcpNoDelay=#{SOCKET_TCP_NO_DELAY}#
+    ResetOnLogon=#{RESET_ON_LOGON}#
+    ResetOnLogout=#{RESET_ON_LOGOUT}#
+    ResetOnDisconnect=#{RESET_ON_DISCONNECT}#
+    ResetOnError=#{RESET_ON_ERROR}#
+    MillisecondsInTimestamp=#{MILLISECONDS_IN_TIMESTAMP}#
+    ValidateUserDefinedFields=#{VALIDATE_USER_DEFINED_FIELDS}#
+    ValidateFieldsOutOfOrder=#{VALIDATE_FIELDS_OUT_OF_ORDER}#
+    ValidateFieldsHaveValues=#{VALIDATE_FIELDS_HAVE_VALUES}#
+    ScreenLogShowIncoming=#{SCREEN_LOG_SHOW_INCOMING}#
+    ScreenLogShowOutgoing=#{SCREEN_LOG_SHOW_OUTGOING}#
+    ScreenLogShowEvents=#{SCREEN_LOG_SHOW_EVENTS}#
+    ScreenLogShowHeartBeats=#{SCREEN_LOG_SHOW_HEARTBEATS}#
+    LogonTimeout=#{LOGON_TIMEOUT}#
+    LogoutTimeout=#{LOGOUT_TIMEOUT}#
+
+    [session]
+    BeginString=#{BEGIN_STRING}#
+    SenderCompID=#{SENDER_COMP_ID_2}#
+    TargetCompID=#{TARGET_COMP_ID}#
+    SessionQualifier=#{SESSION_QUALIFIER}#
+    SocketConnectHost=#{SOCKET_HOST}#
+    SocketConnectPort=#{SOCKET_PORT}#
+
+  ibm-mq-ccdt.json: |
+    {
+      "channel": [
+        {
+          "connectionManagement": {
+            "sharingConversations": 1,
+            "clientWeight": 50,
+            "affinity": "none",
+            "defaultReconnect": "yes",
+            "disconnectInterval": 6000,
+            "heartbeatInterval": 5,
+            "keepAliveInterval": -1
+          },
+          "name": "#{mq-channel}#",
+          "general": {
+            "description": "#{mq-channel}#"
+          },
+          "clientConnection": {
+            "connection": [
+              {
+                "host": "#{mq-host}#",
+                "port": #{mq-port}#
+              }
+            ],
+            "queueManager": "#{mq-queue-manager}#"
+          },
+          "transmissionSecurity": {
+            "cipherSpecification": "TLS_RSA_WITH_AES_128_CBC_SHA256"
+          },
+          "type": "clientConnection"
+        }
+      ]
+    }

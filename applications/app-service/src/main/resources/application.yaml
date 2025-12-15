@@ -1,0 +1,143 @@
+server:
+  port: 8080
+
+
+profiles:
+  active: "${ACTIVE_PROFILE}"
+
+spring:
+  application:
+    name: ms-transar-sen
+  devtools:
+    livereload:
+      enabled: false
+    restart:
+      enabled: false
+  datasource:
+    driverClassName: oracle.jdbc.OracleDriver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  sql:
+    init:
+      mode: never
+
+# ===== AWS Secrets =====
+aws:
+  secrets:
+    enabledPrincipal: ${FLAGDBPRiNCIPAL}
+    enabledCalendar: ${FLAGDBCAL}
+    enabledMQ: ${FLAGMQ}
+  region: us-east-1
+  endpoint: ${SECRETS_ENDPOINT}
+  secretName: ${SECRETS_MUREX_NAME}
+  SecretCalendar: ${SECRETS_CAL_NAME}
+  MQSecretName: ${SECRETS_MQ}
+
+  db:
+    oracle:
+      url:
+        format: SERVICE
+
+# ===== Política de liquidación =====
+settlement:
+  defaultTenor: 0
+  tenorByWheel:
+    RV: 0
+    TRD: 0
+    SIML: 0
+  preferExpireTime: true
+  calendarLabel: BOB
+
+# ===== Calendario Murex (SP vs Local) =====
+murex:
+  calendar:
+    cache:
+      enabled: ${FLAGCACHECAL}
+      ttl: PT12H
+      maxSize: 2000
+  datasource:
+    driverClassName: oracle.jdbc.OracleDriver
+
+# ===== FIX (cliente o mock local) =====
+fix:
+  senderSubId: ${FIX_SENDER_SUB_ID}
+
+
+ibm:
+  mq:
+    queueManager: ${MQ_QM}
+    channel: ${MQ_CHANNEL}
+    user: ${MQ_USER}
+    
+
+
+
+adapter:
+  mq:
+    ccdtUrl: "${CCDT_URL}"
+mq:
+  mxml-publisher:
+    outputQueue: ${JMS_OUTPUT_QUEUE}
+    persistent: true
+    ttl: PT0S
+    sendHeaders: false
+    headers: { }
+
+# ===== Parámetros MxML (negocio/rendering) =====
+mxml:
+  udp:
+    sourceModule: "SEN"
+    bondsClassInstanceType: "41.000000"
+    reposimulClassInstancetype: "63.000000"
+    entidadFilialCodigo: BCOLENTID1
+    entidadFilialDescripcion: "BANCOLOMBIA"
+    entidadFilialLegal: "BCOL COLOMBIA"
+    bondsPortfolio: "BPU_TNEGML_BCOL"
+    reposimulPortfolio: "LIQ_RESITT_BCOL"
+    banrepNit: "03860005216"
+    entidadFilialCodigoAgente: "007"
+
+
+pod:
+  pod-name: ${POD_NAME}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+logging-adapter:
+  enabled: true
+
+integration:
+  bancolombia:
+    logging-adapter:
+      application: ${LOGGING_ADAPTER_APPLICATION}
+      executionEnvironment: ${LOGGING_ADAPTER_EXECUTIONENVIRONMENT}
+      environment: ${LOGGING_ADAPTER_ENVIRONMENT}
+      integrationPlatform: ${LOGGING_ADAPTER_INTEGRATIONPLATFORM}
+      serviceName: ${LOGGING_ADAPTER_SERVICENAME}
+      kafkaBroker: ${LOGGING_ADAPTER_KAFKABROKER}
+      kafkaTopic: ${LOGGING_ADAPTER_KAFKATOPIC}
+      kafkaErrorTopic: ${LOGGING_ADAPTER_KAFKAERRORTOPIC}
+      kafkaVersion: ${LOGGING_ADAPTER_KAFKAVERSION}
+      securityProtocol: ${SECURITY_PROTOCOL}
+
+
+siml:
+  pairing:
+    enabled: true
+    ttl: 60
+    key-field: EXEC_ID  # o CL_ORD_ID /
+
+trader:
+  idSourceTagPreference: [ CL_ORD_ID, SENDER_SUB_ID, ACCOUNT ]
+  clOrdIdRegex: "^(?:[A-Z]+[ _-])?([A-Z0-9_]{1,20})#"
+  allowedPattern: "^[A-Z0-9_]{1,20}$"
+  maxLength: 20
+  uppercase: true
+
+

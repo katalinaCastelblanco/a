@@ -1,0 +1,34 @@
+pluginManagement {
+    repositories {
+        maven { url "https://artifactory.apps.bancolombia.com/maven-bancolombia" }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+buildCache {
+    local {
+        directory = new File(rootDir, 'build-cache')
+    }
+}
+
+rootProject.name = 'MsTransarSen'
+
+include ':app-service'
+include ':model'
+include ':usecase'
+project(':app-service').projectDir = file('./applications/app-service')
+project(':model').projectDir = file('./domain/model')
+project(':usecase').projectDir = file('./domain/usecase')
+
+
+include ':fix'
+project(':fix').projectDir = file('./infrastructure/entry-points/fix')
+include ':mxml'
+project(':mxml').projectDir = file('./infrastructure/driven-adapters/mxml')
+include ':jpa-repository'
+project(':jpa-repository').projectDir = file('./infrastructure/driven-adapters/jpa-repository')
+include ':mq-sender'
+project(':mq-sender').projectDir = file('./infrastructure/driven-adapters/mq-sender')
+include ':logging-and-monitoring--service'
+project(':logging-and-monitoring--service').projectDir = file('./infrastructure/driven-adapters/logging-and-monitoring--service')

@@ -1,0 +1,39 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'co.com.bancolombia'
+version = '1.0.0'
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Descomenta esta línea SOLO si el root NO maneja versiones con el BOM:
+    implementation platform("org.springframework.boot:spring-boot-dependencies")
+
+    implementation project(':model')
+
+    // JPA
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // Mapper del scaffold
+    implementation 'org.reactivecommons.utils:object-mapper-api:0.1.0'
+    testImplementation 'org.reactivecommons.utils:object-mapper:0.1.0'
+
+    // Drivers: H2 local; en QA/PROD usa Oracle
+    runtimeOnly 'com.h2database:h2'
+    runtimeOnly 'com.oracle.database.jdbc:ojdbc8:23.5.0.24.07'
+    // si tu Oracle es 19c/21c/23c (para 10g usa driver legado corporativo)
+
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'   // ← nuevo
+
+    runtimeOnly 'com.h2database:h2'   // local
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}

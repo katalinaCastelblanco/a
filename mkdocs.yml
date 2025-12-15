@@ -1,0 +1,11 @@
+site_name: MsTransarSen
+site_description: Interfaz que lleva las operaciones enviadas desde el tercero SEN de Banco República hacia Murex
+
+nav:
+  - Home page: index.md
+  - Code: code.md
+  - Diagram: diagram.md
+
+plugins:
+  - techdocs-core
+  - kroki

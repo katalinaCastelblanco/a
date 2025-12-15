@@ -1,0 +1,24 @@
+dependencies {
+    dependencies {
+        implementation project(':model')
+        implementation project(':usecase') // <- para implementar el port
+
+        // JAXB Jakarta (Java 21)
+        implementation 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.2'
+        runtimeOnly 'org.glassfish.jaxb:jaxb-runtime:4.0.5'
+
+        // Spring context (si anotas @Component en adapters)
+        implementation 'org.springframework:spring-context'
+        implementation 'org.springframework.boot:spring-boot-autoconfigure'
+
+        implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+        // Lombok + SLF4J API (por @Slf4j)
+        compileOnly 'org.projectlombok:lombok:1.18.32'
+        annotationProcessor 'org.projectlombok:lombok:1.18.32'
+        implementation 'org.slf4j:slf4j-api:2.0.13'
+
+
+    }
+}
+

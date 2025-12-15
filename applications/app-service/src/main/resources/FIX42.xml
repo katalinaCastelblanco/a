@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fix major="4" minor="2" type="FIX">
+
+    <!-- ===== Header / Trailer ===== -->
+    <header>
+        <field name="BeginString" required="Y"/>
+        <field name="BodyLength" required="Y"/>
+        <field name="MsgType" required="Y"/>
+        <field name="SenderCompID" required="Y"/>
+        <field name="TargetCompID" required="Y"/>
+        <field name="MsgSeqNum" required="Y"/>
+        <field name="SendingTime" required="Y"/>
+
+        <!-- Opcionales comunes en FIX 4.2 -->
+        <field name="PossDupFlag" required="N"/>
+        <field name="OrigSendingTime" required="N"/>
+        <field name="SenderSubID" required="N"/>
+        <field name="TargetSubID" required="N"/>
+        <field name="OnBehalfOfCompID" required="N"/>
+        <field name="OnBehalfOfSubID" required="N"/>
+        <field name="DeliverToCompID" required="N"/>
+        <field name="DeliverToSubID" required="N"/>
+        <field name="LastMsgSeqNumProcessed" required="N"/>
+        <field name="PossResend" required="N"/>
+    </header>
+
+    <trailer>
+        <field name="CheckSum" required="Y"/>
+        <!-- opcionales -->
+        <field name="SignatureLength" required="N"/>
+        <field name="Signature" required="N"/>
+    </trailer>
+
+    <!-- ===== Mensajes ===== -->
+    <messages>
+
+        <!-- Admin -->
+        <message name="Logon" msgtype="A" msgcat="admin">
+            <field name="EncryptMethod" required="Y"/>
+            <field name="HeartBtInt" required="Y"/>
+            <!--    <field name="ResetSeqNumFlag"   required="N"/>    borre esta linea-->
+        </message>
+
+        <message name="Heartbeat" msgtype="0" msgcat="admin">
+            <field name="TestReqID" required="N"/>
+        </message>
+
+        <message name="TestRequest" msgtype="1" msgcat="admin">
+            <field name="TestReqID" required="Y"/>
+        </message>
+
+        <message name="ResendRequest" msgtype="2" msgcat="admin">
+            <field name="BeginSeqNo" required="Y"/>
+            <field name="EndSeqNo" required="Y"/>
+        </message>
+
+        <message name="Reject" msgtype="3" msgcat="admin">
+            <field name="RefSeqNum" required="Y"/>
+            <field name="Text" required="N"/>
+            <field name="SessionRejectReason" required="N"/>
+        </message>
+
+        <message name="SequenceReset" msgtype="4" msgcat="admin">
+            <field name="NewSeqNo" required="Y"/>
+            <field name="GapFillFlag" required="N"/>
+        </message>
+
+        <message name="Logout" msgtype="5" msgcat="admin">
+            <field name="Text" required="N"/>
+        </message>
+
+        <!-- App (Drop Copy) -->
+        <message name="ExecutionReport" msgtype="8" msgcat="app">
+            <!-- Requeridos por FIX 4.2 -->
+            <field name="OrderID" required="Y"/>
+            <field name="ExecID" required="Y"/>
+            <field name="ExecTransType" required="Y"/>
+            <field name="ExecType" required="Y"/>
+            <field name="OrdStatus" required="Y"/>
+            <field name="Symbol" required="Y"/>
+            <field name="Side" required="Y"/>
+            <field name="LeavesQty" required="Y"/>
+            <field name="CumQty" required="Y"/>
+            <field name="AvgPx" required="Y"/>
+
+            <!-- Opcionales que usas en tu mapper -->
+            <field name="ClOrdID" required="N"/>
+            <field name="OrigClOrdID" required="N"/>
+            <field name="OrderQty" required="N"/>
+            <field name="OrdType" required="N"/>
+            <field name="Price" required="N"/>
+            <field name="Currency" required="N"/>
+            <field name="IDSource" required="N"/>
+            <field name="SecurityID" required="N"/>
+            <field name="SecurityExchange" required="N"/>
+            <field name="TimeInForce" required="N"/>
+            <field name="TransactTime" required="N"/>
+            <field name="Text" required="N"/>
+            <field name="Account" required="N"/>
+            <field name="OrderCapacity" required="N"/>
+            <field name="ExpireTime" required="N"/>
+            <field name="ExecRefID" required="N"/>
+            <field name="LastMkt" required="N"/>
+            <field name="LastPx" required="N"/>
+            <field name="LastShares" required="N"/>
+            <field name="GrossTradeAmt" required="N"/>
+            <field name="Yield" required="N"/>
+            <field name="LastLiquidityInd" required="N"/>
+
+            <!-- NUEVOS opcionales mapeados -->
+
+            <field name="MiscFeeAmt" required="N"/>
+
+            <!-- Grupo de contrapartes (FIX 4.2) -->
+            <group name="NoContraBrokers" required="N">
+                <field name="ContraBroker" required="Y"/>
+            </group>
+
+            <!-- Campos “custom” que usa tu servicio -->
+            <field name="TradeSubTypeSEN" required="N"/>  <!-- tag 880 -->
+            <field name="OrderAttributeTypes"
+                   required="N"/>  <!-- tag 8015 (múltiples valores separados por espacio) -->
+        </message>
+
+        <!-- (Opcional) Si algún día envías órdenes, deja definido el NewOrderSingle -->
+        <message name="NewOrderSingle" msgtype="D" msgcat="app">
+            <field name="ClOrdID" required="Y"/>
+            <field name="Symbol" required="Y"/>
+            <field name="Side" required="Y"/>
+            <field name="OrderQty" required="Y"/>
+            <field name="OrdType" required="Y"/>
+            <field name="Price" required="N"/>
+            <field name="TimeInForce" required="N"/>
+            <field name="TransactTime" required="N"/>
+            <field name="Account" required="N"/>
+            <field name="Currency" required="N"/>
+        </message>
+
+    </messages>
+
+    <!-- ===== Campos ===== -->
+    <fields>
+        <!-- Header/Trailer -->
+        <field number="8" name="BeginString" type="STRING"/>
+        <field number="9" name="BodyLength" type="LENGTH"/>
+        <field number="35" name="MsgType" type="STRING"/>
+        <field number="49" name="SenderCompID" type="STRING"/>
+        <field number="56" name="TargetCompID" type="STRING"/>
+        <field number="34" name="MsgSeqNum" type="SEQNUM"/>
+        <field number="52" name="SendingTime" type="UTCTIMESTAMP"/>
+        <field number="10" name="CheckSum" type="STRING"/>
+        <field number="43" name="PossDupFlag" type="BOOLEAN"/>
+        <field number="122" name="OrigSendingTime" type="UTCTIMESTAMP"/>
+        <field number="50" name="SenderSubID" type="STRING"/>
+        <field number="57" name="TargetSubID" type="STRING"/>
+        <field number="115" name="OnBehalfOfCompID" type="STRING"/>
+        <field number="116" name="OnBehalfOfSubID" type="STRING"/>
+        <field number="128" name="DeliverToCompID" type="STRING"/>
+        <field number="129" name="DeliverToSubID" type="STRING"/>
+        <field number="97" name="PossResend" type="BOOLEAN"/>
+        <field number="369" name="LastMsgSeqNumProcessed" type="SEQNUM"/>
+        <field number="93" name="SignatureLength" type="LENGTH"/>
+        <field number="89" name="Signature" type="DATA"/>
+
+        <!-- Admin -->
+        <field number="98" name="EncryptMethod" type="INT"/>
+        <field number="108" name="HeartBtInt" type="INT"/>
+        <field number="112" name="TestReqID" type="STRING"/>
+        <field number="7" name="BeginSeqNo" type="SEQNUM"/>
+        <field number="16" name="EndSeqNo" type="SEQNUM"/>
+        <field number="45" name="RefSeqNum" type="SEQNUM"/>
+        <field number="373" name="SessionRejectReason" type="INT"/>
+        <field number="36" name="NewSeqNo" type="SEQNUM"/>
+        <field number="123" name="GapFillFlag" type="BOOLEAN"/>
+
+        <!-- ExecReport comunes / mapper -->
+        <field number="37" name="OrderID" type="STRING"/>
+        <field number="17" name="ExecID" type="STRING"/>
+
+
+        <field number="20" name="ExecTransType" type="CHAR"/>
+        <field number="150" name="ExecType" type="CHAR"/>
+
+        <!-- OrdStatus es CHAR en 4.2; el mapper lo trata como String -->
+        <field number="39" name="OrdStatus" type="CHAR"/>
+
+        <field number="55" name="Symbol" type="STRING"/>
+
+
+        <field number="54" name="Side" type="CHAR"/>
+
+        <field number="151" name="LeavesQty" type="QTY"/>
+        <field number="14" name="CumQty" type="QTY"/>
+        <field number="6" name="AvgPx" type="PRICE"/>
+
+        <field number="11" name="ClOrdID" type="STRING"/>
+        <field number="41" name="OrigClOrdID" type="STRING"/>
+        <field number="38" name="OrderQty" type="QTY"/>
+
+        <!-- OrdType es CHAR (1,2,...); el mapper lo lee como Integer -->
+        <field number="40" name="OrdType" type="CHAR"/>
+
+        <field number="44" name="Price" type="PRICE"/>
+        <field number="15" name="Currency" type="CURRENCY"/>
+        <field number="22" name="IDSource" type="STRING"/>
+        <field number="48" name="SecurityID" type="STRING"/>
+        <field number="207" name="SecurityExchange" type="EXCHANGE"/>
+
+        <!-- TimeInForce es CHAR (0,3,4,6); el mapper lo lee como Integer -->
+        <field number="59" name="TimeInForce" type="CHAR"/>
+
+        <field number="60" name="TransactTime" type="UTCTIMESTAMP"/>
+        <field number="58" name="Text" type="STRING"/>
+        <field number="1" name="Account" type="STRING"/>
+        <field number="47" name="OrderCapacity" type="CHAR"/>
+        <field number="126" name="ExpireTime" type="UTCTIMESTAMP"/>
+        <field number="19" name="ExecRefID" type="STRING"/>
+        <field number="30" name="LastMkt" type="EXCHANGE"/>
+        <field number="31" name="LastPx" type="PRICE"/>
+        <field number="32" name="LastShares" type="QTY"/>
+        <field number="381" name="GrossTradeAmt" type="AMT"/>
+        <field number="236" name="Yield" type="PERCENTAGE"/>
+        <field number="851" name="LastLiquidityInd" type="INT"/>
+
+
+        <field number="137" name="MiscFeeAmt" type="AMT"/>
+
+        <!-- Grupo ContraBrokers -->
+        <field number="382" name="NoContraBrokers" type="NUMINGROUP"/>
+        <field number="375" name="ContraBroker" type="STRING"/>
+
+        <!-- Custom de tu servicio -->
+        <field number="880" name="TradeSubTypeSEN" type="STRING"/>
+        <field number="8015" name="OrderAttributeTypes" type="STRING"/>
+    </fields>
+
+</fix>
